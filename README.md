@@ -1,44 +1,47 @@
 # Delay Stage Control
 
-Delay stage controller용 웹 UI와 Python RS232 API를 묶은 통합 프로젝트입니다.
+Delay Stage Control is a web-based UI plus Python RS232 API for a Limotion delay stage controller.
 
-## 구성
+## Project Structure
 
-- `delay-stage-webui`: 브라우저 UI
-- `delay-stage-python`: Limotion RS232 API 서버
-- `run_delaylim.bat`: 원클릭 실행 스크립트
-- `docs/USER_MANUAL.md`: 사용 매뉴얼
+- `webui/`: browser UI
+- `python/`: Limotion RS232 API server
+- `docs/USER_MANUAL.md`: user manual
+- `run_delaylim.bat`: one-click launcher
 
-매뉴얼은 [docs/USER_MANUAL.md](docs/USER_MANUAL.md)를 보시면 됩니다.
+## Quick Start
 
-## 실행
+1. Run `run_delaylim.bat`.
+2. The Python API server starts first.
+3. When the browser opens, click `Connect`.
 
-1. `run_delaylim.bat`를 실행합니다.
-2. Python API 서버가 먼저 켜집니다.
-3. 브라우저가 자동으로 열리면 `Connect`를 누릅니다.
-
-## 현재 버전
+## Current Version
 
 - App version: `v1.2 delaylim`
 - Latest update: `2026.04.16`
 
-## 주요 기능
+## Main Features
 
-- Connection / Disconnect
+- Connection and disconnect control
 - Homing
-- Motion control: A target, B target, Velocity, Accel/Decel time
+- Motion control for A target, B target, velocity, and accel/decel time
 - Step move
 - Go to T0
-- Parameter Monitor
-- Time zero / Units
-- Stage Schematic
+- Parameter monitor
+- Time zero and unit conversion
+- Stage schematic
 - Time-speed graph
-- Messages / Alarm / Limit LED
+- Messages, alarms, and limit LEDs
 - Bright / Dark theme toggle
 
-## 개발 메모
+## Development Notes
 
-- 장비값은 Python API가 담당합니다.
-- 화면 표시값은 Web UI가 담당합니다.
-- `apply`는 모션 파라미터를 실제 장비에 반영합니다.
-- `Go to A/B`, `Step`, `Go to T0`, `Homing`은 이동 중 상태를 기준으로 잠금됩니다.
+- Hardware values are handled by the Python API.
+- Screen rendering is handled by the web UI.
+- `apply` sends motion parameters to the controller.
+- `Go to A/B`, `Step`, `Go to T0`, and `Homing` are locked while motion is in progress.
+
+## Manual
+
+See [docs/USER_MANUAL.md](docs/USER_MANUAL.md).
+
